@@ -1,0 +1,92 @@
+{
+  "name": "F1 Dark",
+  "dataColors": [
+    "#1E41FF",
+    "#00D2BE",
+    "#DC0000",
+    "#FF8700",
+    "#0090FF",
+    "#006F62",
+    "#6692FF",
+    "#52E252",
+    "#B6BABD",
+    "#F2A600"
+  ],
+  "background": "#2A2A30",
+  "foreground": "#F2F2F2",
+  "tableAccent": "#1E41FF",
+  "good": "#0AAC23",
+  "neutral": "#F2A600",
+  "bad": "#DC3C3D",
+  "maximum": "#378ADD",
+  "center": "#85B7EB",
+  "minimum": "#B5D4F4",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#F2F2F2",
+      "fontSize": 11
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F2F2F2",
+      "fontSize": 28
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#A0A0A8",
+      "fontSize": 12
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F2F2F2",
+      "fontSize": 12
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#2A2A30"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#A0A0A8"
+              }
+            },
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#1C1C20"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

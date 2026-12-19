@@ -1,0 +1,85 @@
+// F1 Power BI measures
+// Create each one separately: right-click the _Measures table > New measure,
+// then paste ONE block at a time.
+// If your data table is not called f1_clean, find/replace f1_clean with its name.
+ 
+// ---------- counts ----------
+Races = DISTINCTCOUNT(f1_clean[RaceKey])
+ 
+Starts = COUNTROWS(f1_clean)
+ 
+Wins = SUM(f1_clean[IsWin])
+ 
+Podiums = SUM(f1_clean[IsPodium])
+ 
+Poles = SUM(f1_clean[IsPole])
+ 
+DNFs = SUM(f1_clean[IsDNF])
+ 
+// ---------- points ----------
+Total Points = SUM(f1_clean[Points])
+ 
+// ---------- rates ----------
+DNF Rate % = DIVIDE(SUM(f1_clean[IsDNF]), COUNTROWS(f1_clean))
+ 
+Points Finish % = DIVIDE(SUM(f1_clean[IsPoints]), COUNTROWS(f1_clean))
+ 
+Podium Rate % = DIVIDE(SUM(f1_clean[IsPodium]), COUNTROWS(f1_clean))
+ 
+Pole to Win % =
+DIVIDE(
+    CALCULATE(SUM(f1_clean[IsWin]), f1_clean[IsPole] = 1),
+    SUM(f1_clean[IsPole])
+)
+ 
+// ---------- averages ----------
+Avg Grid = AVERAGE(f1_clean[GridAdj])
+ 
+Avg Finish = AVERAGE(f1_clean[Position])
+ 
+Avg Positions Gained = AVERAGE(f1_clean[PositionsGained])
+ 
+// ---------- leaders (for the KPI cards) ----------
+Points Leader =
+VAR t =
+    TOPN(
+        1,
+        SUMMARIZE(f1_clean, f1_clean[FullName], "pts", SUM(f1_clean[Points])),
+        [pts], DESC
+    )
+RETURN
+    MAXX(t, f1_clean[FullName])
+ 
+Points Leader Pts =
+MAXX(
+    SUMMARIZE(f1_clean, f1_clean[FullName], "pts", SUM(f1_clean[Points])),
+    [pts]
+)
+ 
+Top Team =
+VAR t =
+    TOPN(
+        1,
+        SUMMARIZE(f1_clean, f1_clean[TeamGroup], "w", SUM(f1_clean[IsWin])),
+        [w], DESC
+    )
+RETURN
+    MAXX(t, f1_clean[TeamGroup])
+ 
+Top Team Win Share % =
+DIVIDE(
+    MAXX(
+        SUMMARIZE(f1_clean, f1_clean[TeamGroup], "w", SUM(f1_clean[IsWin])),
+        [w]
+    ),
+    SUM(f1_clean[IsWin])
+)
+ 
+// ---------- optional: label for page titles ----------
+Selected Year Label =
+IF(
+    ISFILTERED(f1_clean[Year]),
+    "Season " & SELECTEDVALUE(f1_clean[Year], "(multiple)"),
+    "All seasons 2019-2024"
+)
+ 
