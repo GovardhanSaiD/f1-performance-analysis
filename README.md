@@ -100,4 +100,5 @@ f1-project/
 
 ## Author
 
-**[Your name]**, [LinkedIn link] | [email]
+D. Govardhan Sai |
+(https://www.linkedin.com/in/govardhansai-dakoju/) | govardhansaidakoju@gmail.com
